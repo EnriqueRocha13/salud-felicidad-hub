@@ -11,7 +11,7 @@ const corsHeaders = {
 const DEFAULT_ORIGIN = "https://saludfelicidad.store";
 
 const BRAND_SHARE_IMAGE_URL =
-  "https://saludfelicidad.store/share-brand.png?v=7";
+  "https://saludfelicidad.store/__l5e/assets-v1/291ff53f-5943-45d0-8f82-038d315e41cb/salud-felicidad-compartir.png";
 
 
 const BRAND_GREEN = "#2ECC71";
@@ -290,6 +290,7 @@ async function handleHtmlRequest(req: Request): Promise<Response> {
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>${escapeHtml(title)}</title>
   <meta name="description" content="${escapeHtml(description)}" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="${escapeHtml(redirectUrl)}" />
 
   <meta property="og:title" content="${escapeHtml(product.name)}" />
@@ -300,9 +301,9 @@ async function handleHtmlRequest(req: Request): Promise<Response> {
   <meta property="og:image" content="${escapeHtml(imageUrl)}" />
   <meta property="og:image:secure_url" content="${escapeHtml(imageUrl)}" />
   <meta property="og:image:type" content="image/png" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="${escapeHtml(product.name)}" />
+  <meta property="og:image:width" content="2400" />
+  <meta property="og:image:height" content="1260" />
+  <meta property="og:image:alt" content="Salud=Felicidad(); — corazón verde y nombre completo" />
   <meta property="og:site_name" content="Salud=Felicidad();" />
 
   <meta property="product:price:amount" content="${escapeHtml(price)}" />
@@ -312,7 +313,7 @@ async function handleHtmlRequest(req: Request): Promise<Response> {
   <meta name="twitter:title" content="${escapeHtml(product.name)}" />
   <meta name="twitter:description" content="${escapeHtml(description)}" />
   <meta name="twitter:image" content="${escapeHtml(imageUrl)}" />
-  <meta name="twitter:image:alt" content="${escapeHtml(product.name)}" />
+  <meta name="twitter:image:alt" content="Salud=Felicidad(); — corazón verde y nombre completo" />
 
   <!-- Microsoft Teams / Zoom / Skype thumbnail hints -->
   <meta name="thumbnail" content="${escapeHtml(imageUrl)}" />

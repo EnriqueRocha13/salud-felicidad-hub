@@ -10,7 +10,7 @@ import { ProductImageActions } from "@/components/ProductImageActions";
 import { BrandName } from "@/components/BrandName";
 import { useToast } from "@/hooks/use-toast";
 import { useEffect } from "react";
-import { getProductShareImageUrl, getProductShareUrl } from "@/lib/share";
+import { BRAND_SHARE_IMAGE_WIDTH, BRAND_SHARE_IMAGE_HEIGHT, getProductShareImageUrl, getProductShareUrl } from "@/lib/share";
 
 
 export default function ProductDetail() {
@@ -71,8 +71,8 @@ export default function ProductDetail() {
     setMeta("og:image", shareImageUrl);
     setMeta("og:image:secure_url", shareImageUrl);
     setMeta("og:image:type", "image/png");
-    setMeta("og:image:width", "1200");
-    setMeta("og:image:height", "630");
+    setMeta("og:image:width", String(BRAND_SHARE_IMAGE_WIDTH));
+    setMeta("og:image:height", String(BRAND_SHARE_IMAGE_HEIGHT));
 
     setName("twitter:card", "summary_large_image");
     setName("twitter:title", product.name);
