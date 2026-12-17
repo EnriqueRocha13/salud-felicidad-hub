@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -34,7 +34,9 @@ export default function AdminLogin() {
     <div className="flex min-h-screen items-center justify-center bg-background p-4">
       <Card className="w-full max-w-sm">
         <CardHeader className="text-center">
-          <BrandName className="text-xl text-primary mb-2 block" />
+          <Link to="/" className="rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+            <BrandName className="text-xl text-primary mb-2 block" />
+          </Link>
           <CardTitle className="text-lg">{t("admin.access")}</CardTitle>
         </CardHeader>
         <CardContent>
