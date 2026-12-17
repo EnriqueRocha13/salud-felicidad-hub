@@ -48,6 +48,10 @@ All colors MUST be HSL.
     --sidebar-ring: 145 63% 49%;
 
     --detail: 210 7% 46%;
+    --chat-user: 221 83% 53%;
+    --chat-user-foreground: 0 0% 100%;
+    --chat-admin: 145 63% 49%;
+    --chat-admin-foreground: 210 11% 15%;
   }
 
   .dark {
@@ -99,6 +103,18 @@ All colors MUST be HSL.
 
   body {
     @apply bg-background text-foreground;
+  }
+}
+
+@layer components {
+  .chat-message-user {
+    background-color: hsl(var(--chat-user));
+    color: hsl(var(--chat-user-foreground));
+  }
+
+  .chat-message-admin {
+    background-color: hsl(var(--chat-admin));
+    color: hsl(var(--chat-admin-foreground));
   }
 }
 

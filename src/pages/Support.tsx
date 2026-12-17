@@ -52,8 +52,8 @@ export default function Support() {
             <p className="text-center text-muted-foreground py-8">{t("support.empty")}</p>
           )}
           {messages.map((msg) => (
-            <div key={msg.id} className={`flex ${msg.sender_id === user.id ? "justify-end" : "justify-start"}`}>
-              <div className={`max-w-[70%] whitespace-pre-wrap break-words rounded-lg px-4 py-2 text-sm ${msg.sender_id === user.id ? "bg-primary text-primary-foreground" : "bg-muted"}`}>
+            <div key={msg.id} className={`flex ${msg.sender_id === msg.user_id ? "justify-start" : "justify-end"}`}>
+              <div className={`max-w-[70%] whitespace-pre-wrap break-words rounded-lg px-4 py-2 text-sm ${msg.sender_id === msg.user_id ? "chat-message-user" : "chat-message-admin"}`}>
                 {msg.message}
               </div>
             </div>
