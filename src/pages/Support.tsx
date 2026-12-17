@@ -1,6 +1,5 @@
 import { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
-import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { Button } from "@/components/ui/button";
@@ -8,43 +7,27 @@ import { Input } from "@/components/ui/input";
 import { Card } from "@/components/ui/card";
 import { Send } from "lucide-react";
 import { BrandName } from "@/components/BrandName";
+import { useChatMessages } from "@/hooks/useChatMessages";
 
 export default function Support() {
   const { user } = useAuth();
   const { t } = useLanguage();
   const navigate = useNavigate();
-  const [messages, setMessages] = useState<any[]>([]);
+  const chat = useChatMessages(user?.id ?? null, user?.id);
+  const messages = chat.data ?? [];
   const [newMsg, setNewMsg] = useState("");
-  const [sending, setSending] = useState(false);
+  const sending = chat.send.isPending;
   const bottomRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (!user) return;
-    const fetchMessages = async () => {
-      const { data } = await supabase
-        .from("chat_messages")
-        .select("*")
-        .eq("user_id", user.id)
-        .order("created_at", { ascending: true });
-      if (data) setMessages(data);
-    };
-    fetchMessages();
-    const channel = supabase
-      .channel("chat-" + user.id)
-      .on("postgres_changes", { event: "INSERT", schema: "public", table: "chat_messages", filter: `user_id=eq.${user.id}` }, (payload) => setMessages((prev) => [...prev, payload.new]))
-      .subscribe();
-    return () => { supabase.removeChannel(channel); };
-  }, [user]);
 
   useEffect(() => { bottomRef.current?.scrollIntoView({ behavior: "smooth" }); }, [messages]);
 
   const sendMessage = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!newMsg.trim() || !user) return;
-    setSending(true);
-    await supabase.from("chat_messages").insert({ user_id: user.id, sender_id: user.id, message: newMsg.trim() });
-    setNewMsg("");
-    setSending(false);
+    try {
+      await chat.send.mutateAsync(newMsg);
+      setNewMsg("");
+    } catch { /* Keep the draft; the error is shown below. */ }
   };
 
   if (!user) {
@@ -63,21 +46,24 @@ export default function Support() {
       <h1 className="text-2xl font-bold mb-4">{t("support.title")}</h1>
       <Card className="flex flex-col h-[60vh]">
         <div className="flex-1 overflow-y-auto p-4 space-y-3">
-          {messages.length === 0 && (
+          {chat.isPending && <p role="status">{t("auth.loading")}</p>}
+          {chat.error && <p role="alert">{t("chat.load_error")}</p>}
+          {!chat.isPending && !chat.error && messages.length === 0 && (
             <p className="text-center text-muted-foreground py-8">{t("support.empty")}</p>
           )}
           {messages.map((msg) => (
             <div key={msg.id} className={`flex ${msg.sender_id === user.id ? "justify-end" : "justify-start"}`}>
-              <div className={`max-w-[70%] rounded-lg px-4 py-2 text-sm ${msg.sender_id === user.id ? "bg-primary text-primary-foreground" : "bg-muted"}`}>
+              <div className={`max-w-[70%] whitespace-pre-wrap break-words rounded-lg px-4 py-2 text-sm ${msg.sender_id === user.id ? "bg-primary text-primary-foreground" : "bg-muted"}`}>
                 {msg.message}
               </div>
             </div>
           ))}
           <div ref={bottomRef} />
         </div>
-        <form onSubmit={sendMessage} className="border-t p-3 flex gap-2">
-          <Input value={newMsg} onChange={(e) => setNewMsg(e.target.value)} placeholder={t("support.placeholder")} disabled={sending} />
-          <Button type="submit" size="icon" disabled={sending || !newMsg.trim()}>
+        {chat.send.isError && <p role="alert" className="px-3 text-destructive">{t("chat.send_error")}</p>}
+        <form onSubmit={sendMessage} className="border-t p-3 flex gap-2 shrink-0">
+          <Input aria-label={t("support.placeholder")} value={newMsg} onChange={(e) => setNewMsg(e.target.value)} placeholder={t("support.placeholder")} disabled={sending} />
+          <Button aria-label={t("chat.send")} type="submit" size="icon" disabled={sending || !newMsg.trim()}>
             <Send className="h-4 w-4" />
           </Button>
         </form>

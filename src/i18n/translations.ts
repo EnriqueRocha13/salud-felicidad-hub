@@ -117,6 +117,10 @@ export const translations: Record<Lang, Record<string, string>> = {
     "support.login": "Iniciar Sesión",
     "support.empty": "Envía un mensaje para iniciar la conversación",
     "support.placeholder": "Escribe un mensaje...",
+    "chat.send": "Enviar",
+    "chat.load_error": "No se pudieron cargar los mensajes. Intenta de nuevo.",
+    "chat.send_error": "No se pudo enviar el mensaje. Tu texto se conserva para reintentar.",
+    "chat.retry": "Reintentar",
 
     // Payment Success
     "payment.title": "¡Pago exitoso!",
@@ -319,6 +323,10 @@ export const translations: Record<Lang, Record<string, string>> = {
     "support.login": "Sign In",
     "support.empty": "Send a message to start the conversation",
     "support.placeholder": "Write a message...",
+    "chat.send": "Send",
+    "chat.load_error": "Could not load messages. Please try again.",
+    "chat.send_error": "Could not send the message. Your draft is saved so you can retry.",
+    "chat.retry": "Retry",
 
     // Payment Success
     "payment.title": "Payment successful!",
